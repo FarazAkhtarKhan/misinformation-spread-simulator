@@ -1,0 +1,384 @@
+/*
+ * Misinformation Spread Simulator: every colour and spacing value lives here,
+ * on top of the AtlantaFX PrimerDark theme.
+ * One accent colour (rumour red-orange) + the theme's neutrals.
+ */
+
+.root {
+    /* the single accent colour, also used by AtlantaFX controls (sliders, toggles, focus) */
+    -rumor: #ff5a36;
+    -rumor-glow: rgba(255, 90, 54, 0.75);
+    -color-accent-fg: #ff7a59;
+    -color-accent-emphasis: #e5482a;
+    -color-accent-muted: rgba(255, 90, 54, 0.4);
+    -color-accent-subtle: rgba(255, 90, 54, 0.15);
+
+    /* graph state colours (also shown in the legend) */
+    -source-gold: #f5c542;
+    -source-ring: #ffe08a;
+    -shield-blue: #3b82f6;
+
+    /* chart series: our method = accent, the alternative = neutral grey */
+    -color-chart-1: -rumor;
+    -color-chart-2: #8b949e;
+
+    /* six muted, low-saturation community tints */
+    -tint-0: #6b7a8f;
+    -tint-1: #7b8a6b;
+    -tint-2: #8f7b6b;
+    -tint-3: #7b6b8f;
+    -tint-4: #6b8a86;
+    -tint-5: #8a6b7b;
+
+}
+
+/* ---------------------------------------------------------------- layout */
+
+.side-scroll,
+.side-scroll > .viewport {
+    -fx-background-color: -color-bg-default;
+}
+
+.side-column {
+    -fx-pref-width: 320px;
+    -fx-min-width: 320px;
+    -fx-max-width: 320px;
+    -fx-background-color: -color-bg-default;
+    -fx-border-color: -color-border-muted;
+    -fx-border-width: 0 0 0 1px;
+}
+
+.network-switch {
+    -fx-padding: 16px 16px 0 16px;
+}
+
+.side-panel {
+    -fx-spacing: 16px;
+    -fx-padding: 16px;
+}
+
+.card-body-box {
+    -fx-spacing: 8px;
+}
+
+.button-row {
+    -fx-spacing: 8px;
+    -fx-alignment: center-left;
+}
+
+.card-title {
+    -fx-font-weight: bold;
+    -fx-graphic-text-gap: 8px;
+}
+
+.card-title .ikonli-font-icon {
+    -fx-icon-color: -rumor;
+    -fx-icon-size: 16px;
+}
+
+.caption {
+    -fx-text-fill: -color-fg-muted;
+    -fx-font-size: 0.85em;
+}
+
+.status-bar {
+    -fx-padding: 6px 16px;
+    -fx-spacing: 8px;
+    -fx-alignment: center-left;
+    -fx-background-color: -color-bg-subtle;
+    -fx-border-color: -color-border-muted;
+    -fx-border-width: 1px 0 0 0;
+}
+
+.status-bar .label {
+    -fx-text-fill: -color-fg-muted;
+}
+
+.status-bar .ikonli-font-icon {
+    -fx-icon-color: -rumor;
+}
+
+.tab-content {
+    -fx-padding: 16px;
+    -fx-spacing: 16px;
+}
+
+/* ---------------------------------------------------------------- network view */
+
+.network-view {
+    -fx-background-color: -color-bg-default;
+}
+
+.edge {
+    -fx-stroke: rgba(201, 209, 217, 0.15);
+    -fx-stroke-width: 0.6px;
+}
+
+.edge.demo {
+    -fx-stroke: rgba(201, 209, 217, 0.3);
+    -fx-stroke-width: 1.5px;
+}
+
+.edge.demo.edge-spread {
+    -fx-stroke-width: 2.5px;
+}
+
+.person-label {
+    -fx-fill: -color-fg-default;
+    -fx-font-size: 13px;
+}
+
+.edge.edge-highlight {
+    -fx-stroke: rgba(201, 209, 217, 0.65);
+    -fx-stroke-width: 1px;
+}
+
+.edge.edge-spread {
+    -fx-stroke: rgba(255, 90, 54, 0.75);
+    -fx-stroke-width: 1.2px;
+}
+
+.person {
+    -fx-stroke: -color-bg-default;
+    -fx-stroke-width: 1px;
+    -fx-cursor: hand;
+}
+
+.community-0 { -fx-fill: -tint-0; }
+.community-1 { -fx-fill: -tint-1; }
+.community-2 { -fx-fill: -tint-2; }
+.community-3 { -fx-fill: -tint-3; }
+.community-4 { -fx-fill: -tint-4; }
+.community-5 { -fx-fill: -tint-5; }
+
+.person.reached,
+.person.group-largest {
+    -fx-fill: -rumor;
+    -fx-effect: dropshadow(gaussian, -rumor-glow, 12, 0.3, 0, 0);
+}
+
+.person.source {
+    -fx-fill: -source-gold;
+    -fx-stroke: -source-ring;
+    -fx-stroke-width: 3px;
+    -fx-effect: dropshadow(gaussian, rgba(245, 197, 66, 0.7), 14, 0.3, 0, 0);
+}
+
+.person.blocked {
+    -fx-fill: -shield-blue;
+    -fx-stroke: white;
+    -fx-stroke-width: 2.5px;
+}
+
+.legend {
+    -fx-padding: 8px 16px 8px 8px;
+    -fx-spacing: 8px;
+    -fx-background-color: rgba(22, 27, 34, 0.85);
+    -fx-background-radius: 8px;
+    -fx-border-color: -color-border-muted;
+    -fx-border-radius: 8px;
+}
+
+.legend-row {
+    -fx-spacing: 8px;
+    -fx-alignment: center-left;
+}
+
+.legend-row .label {
+    -fx-font-size: 0.85em;
+    -fx-text-fill: -color-fg-muted;
+}
+
+.legend-dot.community { -fx-fill: -tint-0; }
+.legend-dot.reached   { -fx-fill: -rumor; -fx-effect: dropshadow(gaussian, -rumor-glow, 8, 0.3, 0, 0); }
+.legend-dot.source    { -fx-fill: -source-gold; -fx-stroke: -source-ring; -fx-stroke-width: 1.5px; }
+.legend-dot.blocked   { -fx-fill: -shield-blue; -fx-stroke: white; -fx-stroke-width: 1.5px; }
+
+.tooltip-card {
+    -fx-padding: 8px 16px 8px 16px;
+    -fx-spacing: 4px;
+    -fx-background-color: -color-bg-overlay;
+    -fx-background-radius: 8px;
+    -fx-border-color: -color-border-default;
+    -fx-border-radius: 8px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.5), 16, 0.2, 0, 4);
+}
+
+.tooltip-name {
+    -fx-font-weight: bold;
+}
+
+.tooltip-details {
+    -fx-text-fill: -color-fg-muted;
+    -fx-font-size: 0.9em;
+}
+
+/* ---------------------------------------------------------------- side panel */
+
+.k-value {
+    -fx-font-weight: bold;
+    -fx-text-fill: -rumor;
+    -fx-min-width: 24px;
+    -fx-alignment: center-right;
+}
+
+.influencer-list {
+    -fx-spacing: 4px;
+}
+
+.influencer-row {
+    -fx-spacing: 8px;
+    -fx-alignment: center-left;
+}
+
+.influencer-rank {
+    -fx-text-fill: -color-fg-subtle;
+    -fx-min-width: 20px;
+}
+
+.influencer-count {
+    -fx-text-fill: -color-fg-muted;
+}
+
+.influencer-row.fact-checked .influencer-name {
+    -fx-text-fill: -shield-blue;
+}
+
+.stats-grid {
+    -fx-hgap: 16px;
+    -fx-vgap: 16px;
+}
+
+.stat-value {
+    -fx-font-size: 1.9em;
+    -fx-font-weight: bold;
+}
+
+.stat-value.accent {
+    -fx-text-fill: -rumor;
+}
+
+/* ---------------------------------------------------------------- result card */
+
+.result-card {
+    -fx-padding: 8px 16px 8px 16px;
+    -fx-spacing: 8px;
+    -fx-background-color: -color-bg-subtle;
+    -fx-background-radius: 6px;
+    -fx-border-color: -color-accent-muted;
+    -fx-border-radius: 6px;
+}
+
+.result-numbers {
+    -fx-spacing: 8px;
+    -fx-alignment: center-left;
+}
+
+.result-value {
+    -fx-font-size: 1.9em;
+    -fx-font-weight: bold;
+}
+
+.result-value.accent {
+    -fx-text-fill: -rumor;
+}
+
+.result-change {
+    -fx-text-fill: -rumor;
+    -fx-font-weight: bold;
+    -fx-padding: 0 0 0 8px;
+    -fx-alignment: bottom-left;
+}
+
+.result-arrow {
+    -fx-icon-color: -color-fg-muted;
+    -fx-icon-size: 18px;
+}
+
+.result-worst-label {
+    -fx-fill: -color-fg-muted;
+}
+
+.result-worst-value {
+    -fx-fill: -rumor;
+    -fx-font-weight: bold;
+}
+
+/* ---------------------------------------------------------------- guided demo */
+
+.narration-card {
+    -fx-padding: 16px;
+    -fx-spacing: 8px;
+    -fx-background-color: -color-bg-overlay;
+    -fx-background-radius: 8px;
+    -fx-border-color: -color-border-default;
+    -fx-border-radius: 8px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.55), 20, 0.2, 0, 4);
+}
+
+.narration-step {
+    -fx-text-fill: -rumor;
+    -fx-font-size: 0.85em;
+    -fx-font-weight: bold;
+}
+
+.narration-headline {
+    -fx-font-size: 1.2em;
+    -fx-font-weight: bold;
+}
+
+.narration-detail {
+    -fx-text-fill: -color-fg-muted;
+    -fx-font-size: 0.9em;
+}
+
+.narration-extra {
+    -fx-spacing: 8px;
+}
+
+.chip-row {
+    -fx-hgap: 8px;
+    -fx-vgap: 8px;
+}
+
+.queue-chip {
+    -fx-padding: 2px 8px 2px 8px;
+    -fx-font-size: 0.9em;
+    -fx-background-color: -color-bg-subtle;
+    -fx-background-radius: 12px;
+    -fx-border-color: -color-border-default;
+    -fx-border-radius: 12px;
+}
+
+.queue-chip.fresh {
+    -fx-text-fill: -rumor;
+    -fx-border-color: -rumor;
+}
+
+/* ---------------------------------------------------------------- charts and tables */
+
+.chart-series-line.default-color0 { -fx-stroke: -color-chart-1; }
+.chart-series-line.default-color1 { -fx-stroke: -color-chart-2; }
+.chart-line-symbol.default-color0 { -fx-background-color: -color-chart-1, -color-bg-default; }
+.chart-line-symbol.default-color1 { -fx-background-color: -color-chart-2, -color-bg-default; }
+.chart-legend-item-symbol.default-color0 { -fx-background-color: -color-chart-1; }
+.chart-legend-item-symbol.default-color1 { -fx-background-color: -color-chart-2; }
+
+.explain-card {
+    -fx-padding: 16px;
+    -fx-spacing: 8px;
+    -fx-background-color: -color-bg-default;
+    -fx-background-radius: 6px;
+    -fx-border-color: -color-border-default;
+    -fx-border-radius: 6px;
+}
+
+.explain-text {
+    -fx-text-fill: -color-fg-muted;
+    -fx-line-spacing: 3px;
+}
+
+.explain-where {
+    -fx-text-fill: -color-accent-fg;
+    -fx-font-size: 0.9em;
+}
